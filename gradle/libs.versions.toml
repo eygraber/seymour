@@ -54,7 +54,7 @@ buildscript-publish = { module = "com.vanniktech:gradle-maven-publish-plugin", v
 
 compose-animation = { module = "org.jetbrains.compose.animation:animation", version.ref="composeJetbrains" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeJetbrains" }
-compose-material3 = "org.jetbrains.compose.material3:material3:1.9.0"
+compose-material3 = "org.jetbrains.compose.material3:material3:1.13.0"
 compose-materialIcons = "org.jetbrains.compose.material:material-icons-core:1.7.3"
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeJetbrains" }
 compose-runtimeSaveable = { module = "org.jetbrains.compose.runtime:runtime-saveable", version.ref = "composeJetbrains" }
