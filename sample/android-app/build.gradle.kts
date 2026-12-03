@@ -8,7 +8,11 @@ plugins {
 android {
   namespace = "com.eygraber.seymour.sample"
 
-  compileSdk = libs.versions.android.sdk.compile.get().toInt()
+  compileSdk {
+    version = release(libs.versions.android.sdk.compile.get().toInt()) {
+      minorApiLevel = libs.versions.android.sdk.compileMinor.get().toInt()
+    }
+  }
 
   defaultConfig {
     applicationId = "com.eygraber.seymour.sample"
