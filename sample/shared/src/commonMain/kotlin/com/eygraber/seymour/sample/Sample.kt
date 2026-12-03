@@ -23,6 +23,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -304,11 +305,17 @@ private fun ConfigurationCard(
       // Collapsed Max Lines Slider
       Column {
         Text(text = "Collapsed Max Lines: $seeMoreMaxLines")
-        Slider(
+        val seeMoreMaxLinesState = rememberSliderState(
           value = seeMoreMaxLines,
-          onValueChange = onSeeMoreMaxLinesUpdate,
-          valueRange = 1F..10F,
           steps = 8,
+          trackRange = 1F..10F,
+        )
+        Slider(
+          state = seeMoreMaxLinesState,
+          onValueChange = { value ->
+            seeMoreMaxLinesState.value = value
+            onSeeMoreMaxLinesUpdate(value)
+          },
         )
       }
 
@@ -317,11 +324,17 @@ private fun ConfigurationCard(
         val maxLines = if(seeLessMaxLines >= 20F) "Unlimited" else seeLessMaxLines
         Text(text = "Expanded Max Lines: $maxLines")
 
-        Slider(
+        val seeLessMaxLinesState = rememberSliderState(
           value = seeLessMaxLines,
-          onValueChange = onSeeLessMaxLinesUpdate,
-          valueRange = 1F..20F,
           steps = 18,
+          trackRange = 1F..20F,
+        )
+        Slider(
+          state = seeLessMaxLinesState,
+          onValueChange = { value ->
+            seeLessMaxLinesState.value = value
+            onSeeLessMaxLinesUpdate(value)
+          },
         )
       }
 
