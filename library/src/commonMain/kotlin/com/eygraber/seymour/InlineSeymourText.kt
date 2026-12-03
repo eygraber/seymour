@@ -192,7 +192,7 @@ public fun SeymourText(
 
   val density = LocalDensity.current
   val containerSize = LocalWindowInfo.current.containerSize
-  DisposableEffect(density, containerSize, mergedStyle, text) {
+  DisposableEffect(key1 = density, key2 = containerSize, key3 = mergedStyle, key4 = text) {
     textLayoutResult = null
     onDispose {}
   }
