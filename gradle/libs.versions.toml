@@ -6,7 +6,7 @@ android-sdk-compileMinor = "1"
 android-sdk-target = "37"
 android-sdk-min = "24"
 
-androidx-activity = "1.13.0"
+androidx-activity = "1.13.1"
 
 composeJetbrains = "1.13.0"
 
